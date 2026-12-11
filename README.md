@@ -2,6 +2,10 @@
 
 为深舟数据管理平台自动生成「自动标签」正则提取规则的 Windows 桌面客户端。输入一条样例路径与其中需要提取的变量值，一次得到五条候选规则及各自的验证结果，按需选择复制使用。
 
+## 下载
+
+预编译的 Windows 可执行文件在 [Releases](https://github.com/yimu56/Shenzhou_Tag_Regex_Generator/releases) 页面提供，下载后双击 exe 即可运行，无需安装 Go 环境。
+
 ## 功能特性
 
 - C/S 架构：原生 Windows 桌面客户端，双击 exe 即可使用，无需浏览器、无需启动服务
@@ -35,8 +39,8 @@ Windows 环境下直接双击 `一键编译.bat`，或在项目目录执行：
 ### 手动编译
 
 ```bash
-git clone https://github.com/yimu56/shenzhou-tag-regex.git
-cd shenzhou-tag-regex
+git clone https://github.com/yimu56/Shenzhou_Tag_Regex_Generator.git
+cd Shenzhou_Tag_Regex_Generator
 
 # 生成 manifest 资源（首次或 app.manifest 有改动时执行）
 go install github.com/akavel/rsrc@latest
