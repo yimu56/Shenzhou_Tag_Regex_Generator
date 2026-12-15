@@ -1,80 +1,79 @@
 @echo off
-chcp 65001 >nul
-title æ ‡ç­¾æå–è§„åˆ™ç”Ÿæˆå™¨ - ç¼–è¯‘è„šæœ¬
+title ±êÇ©ÌáÈ¡¹æÔòÉú³ÉÆ÷ - ±àÒë½Å±¾
 
 echo ============================================
-echo   æ ‡ç­¾æå–è§„åˆ™ç”Ÿæˆå™¨ - ä¸€é”®ç¼–è¯‘
+echo   ±êÇ©ÌáÈ¡¹æÔòÉú³ÉÆ÷ - Ò»¼ü±àÒë
 echo ============================================
 echo.
 
-REM ç‰ˆæœ¬å·ï¼šå‘å¸ƒæ–°ç‰ˆæœ¬æ—¶ä¿®æ”¹æ­¤å¤„
+REM °æ±¾ºÅ£º·¢²¼ĞÂ°æ±¾Ê±ĞŞ¸Ä´Ë´¦
 set "VERSION=2.3.1"
 set "OUTPUT=shenzhou-tag-regex.exe"
 
-echo [1/5] æ£€æŸ¥ Go ç¯å¢ƒ...
+echo [1/5] ¼ì²é Go »·¾³...
 where go >nul 2>nul
 if errorlevel 1 (
-    echo é”™è¯¯ï¼šæœªæ£€æµ‹åˆ° Goï¼Œè¯·å…ˆå®‰è£… Go 1.26 åŠä»¥ä¸Šç‰ˆæœ¬ã€‚
+    echo ´íÎó£ºÎ´¼ì²âµ½ Go£¬ÇëÏÈ°²×° Go 1.26 ¼°ÒÔÉÏ°æ±¾¡£
     pause
     exit /b 1
 )
 go version
 
 echo.
-echo [2/5] æ ¡éªŒç‰ˆæœ¬å·ä¸€è‡´æ€§...
-REM ä» app.manifest è¯»å–ä¸»ç¨‹åºé›†ç‰ˆæœ¬ï¼Œä¸è„šæœ¬ VERSION æ¯”å¯¹ï¼ˆmanifest ä¸ºå››æ®µï¼Œæœ«æ®µå›ºå®š 0ï¼‰
+echo [2/5] Ğ£Ñé°æ±¾ºÅÒ»ÖÂĞÔ...
+REM ´Ó app.manifest ¶ÁÈ¡Ö÷³ÌĞò¼¯°æ±¾£¬Óë½Å±¾ VERSION ±È¶Ô£¨manifest ÎªËÄ¶Î£¬Ä©¶Î¹Ì¶¨ 0£©
 findstr /i /r "version=.%VERSION%.0." app.manifest >nul 2>nul
 if errorlevel 1 (
-    echo è­¦å‘Šï¼šapp.manifest çš„ç‰ˆæœ¬å·ä¸è„šæœ¬ VERSIONï¼ˆ%VERSION%ï¼‰ä¸ä¸€è‡´ï¼
-    echo è¯·å°† app.manifest ä¸­ assemblyIdentity version æ”¹ä¸º %VERSION%.0 åå†å‘å¸ƒã€‚
+    echo ¾¯¸æ£ºapp.manifest µÄ°æ±¾ºÅÓë½Å±¾ VERSION£¨%VERSION%£©²»Ò»ÖÂ£¡
+    echo Çë½« app.manifest ÖĞ assemblyIdentity version ¸ÄÎª %VERSION%.0 ºóÔÙ·¢²¼¡£
 ) else (
-    echo ç‰ˆæœ¬å·ä¸€è‡´ï¼šv%VERSION%
+    echo °æ±¾ºÅÒ»ÖÂ£ºv%VERSION%
 )
 
 echo.
-echo [3/5] æ£€æŸ¥ manifest èµ„æºæ–‡ä»¶...
+echo [3/5] ¼ì²é manifest ×ÊÔ´ÎÄ¼ş...
 if not exist "rsrc.syso" (
-    echo æœªæ‰¾åˆ° rsrc.sysoï¼Œå°è¯•ä» app.manifest ç”Ÿæˆ...
+    echo Î´ÕÒµ½ rsrc.syso£¬³¢ÊÔ´Ó app.manifest Éú³É...
     where rsrc >nul 2>nul
     if errorlevel 1 (
-        echo é”™è¯¯ï¼šç¼ºå°‘ rsrc.sysoï¼Œä¸”æœªæ£€æµ‹åˆ° rsrc å·¥å…·ã€‚
-        echo è¯·å…ˆæ‰§è¡Œï¼šgo install github.com/akavel/rsrc@latest
+        echo ´íÎó£ºÈ±ÉÙ rsrc.syso£¬ÇÒÎ´¼ì²âµ½ rsrc ¹¤¾ß¡£
+        echo ÇëÏÈÖ´ĞĞ£ºgo install github.com/akavel/rsrc@latest
         pause
         exit /b 1
     )
     rsrc -manifest app.manifest -arch amd64 -o rsrc.syso
     if errorlevel 1 (
-        echo é”™è¯¯ï¼šrsrc.syso ç”Ÿæˆå¤±è´¥ã€‚
+        echo ´íÎó£ºrsrc.syso Éú³ÉÊ§°Ü¡£
         pause
         exit /b 1
     )
 )
-echo rsrc.syso å·²å°±ç»ªã€‚
+echo rsrc.syso ÒÑ¾ÍĞ÷¡£
 
 echo.
-echo [4/5] è¿è¡Œå•å…ƒæµ‹è¯•...
+echo [4/5] ÔËĞĞµ¥Ôª²âÊÔ...
 set "CGO_ENABLED=0"
 go test ./...
 if errorlevel 1 (
-    echo é”™è¯¯ï¼šå•å…ƒæµ‹è¯•æœªé€šè¿‡ï¼Œå·²åœæ­¢ç¼–è¯‘ã€‚
+    echo ´íÎó£ºµ¥Ôª²âÊÔÎ´Í¨¹ı£¬ÒÑÍ£Ö¹±àÒë¡£
     pause
     exit /b 1
 )
 
 echo.
-echo [5/5] ç¼–è¯‘ç¨‹åºï¼ˆç‰ˆæœ¬ %VERSION%ï¼‰...
+echo [5/5] ±àÒë³ÌĞò£¨°æ±¾ %VERSION%£©...
 go build -trimpath -ldflags="-H windowsgui -s -w -X main.Version=%VERSION%" -o %OUTPUT% .
 if errorlevel 1 (
-    echo é”™è¯¯ï¼šç¼–è¯‘å¤±è´¥ã€‚
+    echo ´íÎó£º±àÒëÊ§°Ü¡£
     pause
     exit /b 1
 )
 
 echo.
 echo ============================================
-echo ç¼–è¯‘å®Œæˆï¼
-echo äº§ç‰©ï¼š%OUTPUT%
-echo ç‰ˆæœ¬ï¼šv%VERSION%
+echo ±àÒëÍê³É£¡
+echo ²úÎï£º%OUTPUT%
+echo °æ±¾£ºv%VERSION%
 echo ============================================
 echo.
 pause
